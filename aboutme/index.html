@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Alan Thomas — Senior Data Scientist &amp; Technical Lead</title>
+<meta name="description" content="Economist turned Data Scientist. Senior Data Scientist & Technical Lead specializing in hierarchical forecasting, applied statistics, MLOps, and multi-agent AI systems." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --white: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-2: #ECEEF2;
+  --dark: #0E1015;
+  --dark-card: #161922;
+  --footer-bg: #1B1C1E;
+  --ink: #1D1D1F;
+  --ink-2: #515559;
+  --ink-3: #868B90;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --blue: #0070D5;
+  --blue-hover: #005BB0;
+  --blue-soft: #EBF4FF;
+  --orange: #CE6509;
+  --radius: 16px;
+  --radius-pill: 999px;
+  --sans: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* ═══ DJI TOP NAV ═══ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 58px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.nav-logo {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-logo-mark {
+  display: inline-block;
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.nav-links a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  transition: color 0.2s var(--ease);
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  padding: 8px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--blue);
+  color: var(--white) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  transition: background 0.2s var(--ease);
+}
+.nav-cta:hover { background: var(--blue-hover); }
+
+/* ═══ HERO BANNER (DJI SHOWROOM) ═══ */
+.hero {
+  margin-top: 58px;
+  background: radial-gradient(ellipse 80% 60% at 50% 18%, #1F2A3E 0%, #0E1015 65%, #090A0E 100%);
+  color: var(--white);
+  padding: 84px 24px 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+.hero-avatar-wrap {
+  width: 96px; height: 96px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(0,112,213,0.7));
+}
+.hero-avatar {
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  background: #1B1F2A;
+}
+.tier-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+.hero .tier-tag { color: #F59E42; }
+.hero h1 {
+  font-size: clamp(36px, 5.4vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin-bottom: 14px;
+}
+.hero-subtitle {
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 18px;
+}
+.hero-desc {
+  max-width: 640px;
+  margin: 0 auto 32px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.7;
+}
+.pill-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 52px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.22s var(--ease);
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.pill-blue {
+  background: var(--blue);
+  color: var(--white);
+}
+.pill-blue:hover { background: var(--blue-hover); transform: translateY(-1px); }
+.pill-outline-light {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: var(--white);
+}
+.pill-outline-light:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--white); }
+
+/* Telemetry Bar inside Hero */
+.telemetry-bar {
+  max-width: 980px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+}
+.telemetry-item {
+  padding: 22px 18px;
+  border-right: 1px solid var(--border-dark);
+}
+.telemetry-item:last-child { border-right: none; }
+.telemetry-val {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  line-height: 1.15;
+}
+.telemetry-label {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+}
+
+/* ═══ DJI SHOWROOM MODULAR GRID ═══ */
+.showroom {
+  max-width: 1360px;
+  margin: 12px auto;
+  padding: 0 12px;
+  display: grid;
+  gap: 12px;
+}
+.tile-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.tile {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 56px 44px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.07);
+}
+.tile.dark {
+  background: linear-gradient(160deg, #161A23 0%, #0D0F14 100%);
+  color: var(--white);
+}
+.tile.dark .tile-sub { color: rgba(255, 255, 255, 0.7); }
+.tile.dark .tile-meta { color: rgba(255, 255, 255, 0.5); }
+.tile.dark .tier-tag { color: #F59E42; }
+.tile.full {
+  min-height: 360px;
+  background: linear-gradient(180deg, #F5F6FA 0%, #EAEFF8 100%);
+}
+.tile-title {
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin-bottom: 10px;
+}
+.tile-sub {
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 500px;
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+.tile-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.link-blue {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: opacity 0.2s;
+}
+.link-blue:hover { opacity: 0.78; text-decoration: underline; }
+.tile.dark .link-blue { color: #4DA3FF; }
+
+.spec-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: auto;
+}
+.spec-pill {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ink-2);
+}
+.tile.dark .spec-pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ═══ CONTAINER SECTIONS ═══ */
+.band {
+  padding: 80px 28px;
+}
+.band.gray { background: var(--surface); }
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.section-head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+.section-head h2 {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.section-head p {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+
+/* ═══ GITHUB CONTRIBUTION TELEMETRY ═══ */
+.contrib-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+.contrib-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.contrib-kpi {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.contrib-kpi strong {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.contrib-kpi span {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.contrib-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+.legend-sq {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+}
+
+.heatmap-scroll {
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.heatmap {
+  display: grid;
+  grid-template-rows: repeat(7, 13px);
+  grid-auto-flow: column;
+  grid-auto-columns: 13px;
+  gap: 3px;
+  min-width: 760px;
+}
+.hm-cell {
+  width: 13px; height: 13px;
+  border-radius: 3px;
+  background: #EBEDF0;
+  transition: transform 0.15s;
+}
+.hm-cell:hover { transform: scale(1.3); outline: 1px solid var(--ink); }
+.hm-cell[data-l="1"] { background: #B8DBFF; }
+.hm-cell[data-l="2"] { background: #5CA9FF; }
+.hm-cell[data-l="3"] { background: #0070D5; }
+.hm-cell[data-l="4"] { background: #003D82; }
+
+.year-bars {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+.year-card {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px;
+}
+.year-card.peak {
+  background: var(--blue-soft);
+  border: 1px solid rgba(0, 112, 213, 0.22);
+}
+.year-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.year-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.year-count {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.year-card.peak .year-count { color: var(--blue); }
+.year-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.07);
+  overflow: hidden;
+}
+.year-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+}
+.contrib-note {
+  margin-top: 18px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ═══ STORY BENTO (PUNCHY DJI PILLARS) ═══ */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.pillar-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 34px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  transition: transform 0.25s var(--ease);
+}
+.pillar-card:hover { transform: translateY(-2px); }
+.pillar-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.pillar-card h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+.pillar-card p {
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.pillar-foot {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-3);
+}
+
+/* ═══ INTERACTIVE EXPERIENCE SWITCHER ═══ */
+.exp-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.exp-tab {
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+.exp-tab:hover { border-color: var(--ink); color: var(--ink); }
+.exp-tab.active {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+.exp-stage {
+  background: linear-gradient(160deg, #141720 0%, #0C0E13 100%);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 40px 38px;
+}
+.exp-panel { display: none; }
+.exp-panel.active { display: block; animation: fadeUp 0.3s var(--ease); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.exp-stage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.exp-stage-head h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.exp-stage-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+.exp-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.exp-kpi {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-dark);
+  border-radius: 12px;
+  padding: 20px;
+}
+.exp-kpi strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #4DA3FF;
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+.exp-kpi span {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+}
+.exp-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.exp-hl {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.55;
+}
+.exp-hl b {
+  display: block;
+  color: var(--white);
+  font-size: 14.5px;
+  margin-bottom: 3px;
+}
+
+/* ═══ COMPACT CAPABILITY CARDS (SPECS) ═══ */
+.cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.cap-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+}
+.cap-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+  letter-spacing: -0.01em;
+}
+.cap-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.cap-list li {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cap-list li::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+
+/* ═══ DJI DARK FOOTER ═══ */
+footer {
+  background: var(--footer-bg);
+  color: rgba(255, 255, 255, 0.72);
+  padding: 64px 28px 36px;
+}
+.footer-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 36px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.footer-brand h3 {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.footer-brand p {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.55);
+  max-width: 300px;
+  line-height: 1.65;
+}
+.footer-col h4 {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+.footer-col a {
+  display: block;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 9px;
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--white); }
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 960px) {
+  .telemetry-bar { grid-template-columns: repeat(2, 1fr); }
+  .telemetry-item:nth-child(2) { border-right: none; }
+  .telemetry-item:nth-child(3), .telemetry-item:nth-child(4) { border-top: 1px solid var(--border-dark); }
+  .tile-row-2, .pillar-grid, .exp-kpis, .exp-highlights, .footer-grid { grid-template-columns: 1fr; }
+  .cap-grid, .year-bars { grid-template-columns: repeat(2, 1fr); }
+  .exp-stage { padding: 28px 22px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+}
+@media (max-width: 560px) {
+  .tile { padding: 40px 24px; min-height: auto; }
+  .telemetry-bar { grid-template-columns: 1fr; }
+  .telemetry-item { border-right: none; border-bottom: 1px solid var(--border-dark); }
+  .telemetry-item:last-child { border-bottom: none; }
+  .year-bars, .cap-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">
+      <span class="nav-logo-mark">AT</span>
+      <span>Alan Thomas</span>
+    </a>
+    <div class="nav-links">
+      <a href="#telemetry">GitHub Activity</a>
+      <a href="#flagship">Flagship Work</a>
+      <a href="#about">Story</a>
+      <a href="#experience">Experience</a>
+      <a href="#specs">Specs</a>
+      <a class="nav-cta" href="mailto:alanthomasnk@gmail.com">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SHOWROOM -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-avatar-wrap">
+      <!-- Swap src to "profile.jpg" once you save your LinkedIn headshot locally -->
+      <img
+        id="profile-photo"
+        class="hero-avatar"
+        src="https://avatars.githubusercontent.com/u/109969118?v=4"
+        alt="Alan Thomas"
+      />
+    </div>
+    <div class="tier-tag">Senior Data Scientist &amp; Technical Lead · AB InBev</div>
+    <h1>Alan Thomas</h1>
+    <div class="hero-subtitle">Economist Turned Data Scientist.</div>
+    <p class="hero-desc">
+      Designing and shipping production machine learning, hierarchical demand forecasting, and multi-agent AI systems across global markets — turning statistical precision into measurable business impact.
+    </p>
+    <div class="pill-row">
+      <a class="pill pill-blue" href="https://www.linkedin.com/in/alanthomasnk/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      <a class="pill pill-outline-light" href="https://github.com/alanthom" target="_blank" rel="noopener">GitHub (@alanthom) ›</a>
+      <a class="pill pill-outline-light" href="https://alanthomas.dev" target="_blank" rel="noopener">MLA Scorecard ›</a>
+    </div>
+
+    <div class="telemetry-bar">
+      <div class="telemetry-item">
+        <div class="telemetry-val">$5M+</div>
+        <div class="telemetry-label">Annualised Savings &amp; Risk Reduction</div>
+      </div>
+      <div class="telemetry-item">
+        <div class="telemetry-val">1,500+</div>
+        <div class="telemetry-label">SKUs Forecasted at 88% Accuracy</div>
+      </div>
+      <div class="telemetry-item">
+        <div class="telemetry-val">30+</div>
+        <div class="telemetry-label">Data Scientists on Forge Framework</div>
+      </div>
+      <div class="telemetry-item">
+        <div class="telemetry-val">795</div>
+        <div class="telemetry-label">GitHub Contributions (2022–2026)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- GITHUB CONTRIBUTION TELEMETRY -->
+<section class="band gray" id="telemetry" style="padding: 56px 28px;">
+  <div class="container">
+    <div class="section-head" style="margin-bottom: 32px;">
+      <div class="tier-tag">Engineering Telemetry</div>
+      <h2>GitHub Contribution Activity</h2>
+      <p>
+        Live contribution history from <strong>github.com/alanthom</strong> — including private &amp; organisation contributions aggregated on the profile across 2022–2026.
+      </p>
+    </div>
+
+    <div class="contrib-panel">
+      <div class="contrib-header">
+        <div class="contrib-kpi">
+          <strong>152</strong>
+          <span>contributions in the last 12 months · <strong>795</strong> total (2022–2026)</span>
+        </div>
+        <div class="contrib-legend">
+          <span>Less</span>
+          <span class="legend-sq" style="background:#EBEDF0"></span>
+          <span class="legend-sq" style="background:#B8DBFF"></span>
+          <span class="legend-sq" style="background:#5CA9FF"></span>
+          <span class="legend-sq" style="background:#0070D5"></span>
+          <span class="legend-sq" style="background:#003D82"></span>
+          <span>More</span>
+        </div>
+      </div>
+
+      <div class="heatmap-scroll">
+        <div class="heatmap" id="heatmap" aria-label="GitHub 365-day contribution heatmap"></div>
+      </div>
+
+      <div class="year-bars">
+        <div class="year-card">
+          <div class="year-top"><span class="year-label">2026</span><span class="year-count">150</span></div>
+          <div class="year-track"><div class="year-fill" style="width:43%"></div></div>
+        </div>
+        <div class="year-card">
+          <div class="year-top"><span class="year-label">2025</span><span class="year-count">146</span></div>
+          <div class="year-track"><div class="year-fill" style="width:42%"></div></div>
+        </div>
+        <div class="year-card peak">
+          <div class="year-top"><span class="year-label">2024 · Peak</span><span class="year-count">349</span></div>
+          <div class="year-track"><div class="year-fill" style="width:100%"></div></div>
+        </div>
+        <div class="year-card">
+          <div class="year-top"><span class="year-label">2023</span><span class="year-count">149</span></div>
+          <div class="year-track"><div class="year-fill" style="width:43%"></div></div>
+        </div>
+        <div class="year-card">
+          <div class="year-top"><span class="year-label">2022</span><span class="year-count">1</span></div>
+          <div class="year-track"><div class="year-fill" style="width:3%"></div></div>
+        </div>
+      </div>
+
+      <div class="contrib-note">
+        <span>Window: Dec 28, 2025 – Dec 27, 2026 (40 active days) · Hover cells for date</span>
+        <a class="link-blue" href="https://github.com/alanthom" target="_blank" rel="noopener">View full profile on GitHub ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DJI MODULAR PRODUCT SHOWROOM -->
+<main class="showroom" id="flagship">
+  <!-- Full-Width Flagship Tile -->
+  <section class="tile full">
+    <div>
+      <div class="tier-tag">Flagship Civic Build · Live</div>
+      <h2 class="tile-title">Kerala MLA Performance Scorecard</h2>
+      <p class="tile-sub">
+        IPU-aligned public accountability framework scoring all 140 MLAs of the 15th Kerala Legislative Assembly (2021–2026) across Participation, Accountability, Legislative Initiative, and Probity.
+      </p>
+      <div class="tile-links">
+        <a class="link-blue" href="https://alanthomas.dev" target="_blank" rel="noopener">Launch alanthomas.dev ›</a>
+        <a class="link-blue" href="https://github.com/alanthom/kerala-mla-scorecard-v2" target="_blank" rel="noopener">View Source ›</a>
+      </div>
+    </div>
+    <div class="spec-pills">
+      <span class="spec-pill">140 MLAs Scored</span>
+      <span class="spec-pill">4 IPU Dimensions</span>
+      <span class="spec-pill">Python Scrapers</span>
+      <span class="spec-pill">Interactive Dashboard</span>
+    </div>
+  </section>
+
+  <!-- Two-Up: Enterprise Flagships -->
+  <div class="tile-row-2">
+    <section class="tile dark">
+      <div>
+        <div class="tier-tag">Enterprise Platform · Global</div>
+        <h2 class="tile-title">Forge &amp; Hierarchical Forecasting</h2>
+        <p class="tile-sub">
+          Internal Python forecasting framework adopted by 30+ data scientists globally — powering 1,500+ SKU Brazil demand forecasts (88% accuracy) and Barley Transformer + LSTM commodity risk models ($3M/yr impact).
+        </p>
+        <div class="tile-links">
+          <a class="link-blue" href="#experience">Explore Architecture ›</a>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <span class="spec-pill">Neural Additive Models</span>
+        <span class="spec-pill">Transformer + LSTM</span>
+        <span class="spec-pill">JFrog Artifactory</span>
+      </div>
+    </section>
+
+    <section class="tile">
+      <div>
+        <div class="tier-tag">RGM &amp; Multi-Agent AI</div>
+        <h2 class="tile-title">BrewVision &amp; Research Agents</h2>
+        <p class="tile-sub">
+          Technical lead for a 14-person cross-functional pod delivering SKU-level PINC pricing optimisers (-40% manual effort) alongside CrewAI + GPT-4o + RAG research agents instrumented with Arize Phoenix.
+        </p>
+        <div class="tile-links">
+          <a class="link-blue" href="#experience">See Leadership Impact ›</a>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <span class="spec-pill">14-Person Pod</span>
+        <span class="spec-pill">CrewAI + RAG</span>
+        <span class="spec-pill">Arize Phoenix</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Two-Up: Open-Source GitHub Builds -->
+  <div class="tile-row-2">
+    <section class="tile">
+      <div>
+        <div class="tier-tag">Open Source · Multi-Agent</div>
+        <h2 class="tile-title">YouTube Summariser Agent</h2>
+        <p class="tile-sub">
+          100% local, zero-API-cost CrewAI system running on Ollama. Coordinates Listener, Content Writer, and Critic agents to extract insights and verify summaries into Markdown &amp; JSON.
+        </p>
+        <div class="tile-links">
+          <a class="link-blue" href="https://github.com/alanthom/yt_summariser_agent" target="_blank" rel="noopener">View on GitHub ›</a>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <span class="spec-pill">CrewAI</span>
+        <span class="spec-pill">Ollama</span>
+        <span class="spec-pill">3 Specialized Agents</span>
+      </div>
+    </section>
+
+    <section class="tile dark">
+      <div>
+        <div class="tier-tag">ABI Global Hackathon Winner</div>
+        <h2 class="tile-title">English Reverse Auction Optimiser</h2>
+        <p class="tile-sub">
+          Procurement e-auction optimisation engine combining CatBoost bid-response models, COBYLA constrained optimisation, and a Streamlit simulator — lowering raw material sourcing cost by 5–7%.
+        </p>
+        <div class="tile-links">
+          <a class="link-blue" href="https://github.com/alanthom/reverse_auction" target="_blank" rel="noopener">View on GitHub ›</a>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <span class="spec-pill">CatBoost</span>
+        <span class="spec-pill">COBYLA</span>
+        <span class="spec-pill">Streamlit</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Two-Up: Forecasting & CV -->
+  <div class="tile-row-2">
+    <section class="tile">
+      <div>
+        <div class="tier-tag">Open Source · Time Series</div>
+        <h2 class="tile-title">SKU–DC Demand Forecast</h2>
+        <p class="tile-sub">
+          Parallel SKU–Distribution Center forecasting pipeline powered by Nixtla's StatsForecast, automatically benchmarking and selecting the best statistical model for each time series.
+        </p>
+        <div class="tile-links">
+          <a class="link-blue" href="https://github.com/alanthom/Demand-Forecast" target="_blank" rel="noopener">View on GitHub ›</a>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <span class="spec-pill">StatsForecast</span>
+        <span class="spec-pill">Nixtla</span>
+        <span class="spec-pill">Parallel Modelling</span>
+      </div>
+    </section>
+
+    <section class="tile">
+      <div>
+        <div class="tier-tag">Open Source · Computer Vision</div>
+        <h2 class="tile-title">Invisibility Cloak</h2>
+        <p class="tile-sub">
+          Real-time OpenCV + NumPy computer vision experiment using HSV colour-space segmentation and static background compositing to render an invisibility cloak effect on video.
+        </p>
+        <div class="tile-links">
+          <a class="link-blue" href="https://github.com/alanthom/invisibility-cloak" target="_blank" rel="noopener">View on GitHub ›</a>
+        </div>
+      </div>
+      <div class="spec-pills">
+        <span class="spec-pill">Python</span>
+        <span class="spec-pill">OpenCV</span>
+        <span class="spec-pill">HSV Masking</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- STORY PILLARS -->
+<section class="band" id="about">
+  <div class="container">
+    <div class="section-head">
+      <div class="tier-tag">Background</div>
+      <h2>Economist. ML Architect. Builder.</h2>
+      <p>Math, statistics, and production engineering — focused on decisions that move the needle.</p>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-num">01 · TRAINING</div>
+          <h3>Economist by Roots</h3>
+          <p>Trained in incentives, elasticities, and uncertainty — bringing causal &amp; statistical rigour to messy real-world data.</p>
+        </div>
+        <div class="pillar-foot">M.A. Economics (MSE) · B.Sc. EMS (CHRIST)</div>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-num">02 · SCALE</div>
+          <h3>Production ML Leader</h3>
+          <p>5+ years at AB InBev across NAZ, APAC, EUR &amp; MAZ — leading a 14-person pod and global forecasting platforms.</p>
+        </div>
+        <div class="pillar-foot">Best Performer · 2× Promoted · $5M+ Impact</div>
+      </div>
+
+      <div class="pillar-card">
+        <div>
+          <div class="pillar-num">03 · CRAFT</div>
+          <h3>Builder in Public</h3>
+          <p>Shipping civic accountability tools, local multi-agent LLM workflows, and hackathon-winning procurement optimisers.</p>
+        </div>
+        <div class="pillar-foot">ABI Global Hackathon Winner · alanthomas.dev</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE EXPERIENCE SWITCHER -->
+<section class="band gray" id="experience">
+  <div class="container">
+    <div class="section-head">
+      <div class="tier-tag">Anheuser-Busch InBev · 5+ Years</div>
+      <h2>Career Trajectory</h2>
+      <p>Select a role to inspect impact and systems shipped.</p>
+    </div>
+
+    <div class="exp-tabs" role="tablist" aria-label="Roles at AB InBev">
+      <button class="exp-tab active" data-role="sr">2024–Present · Senior DS</button>
+      <button class="exp-tab" data-role="ds">2022–2024 · Data Scientist</button>
+      <button class="exp-tab" data-role="assoc">2021–2022 · Associate DS</button>
+      <button class="exp-tab" data-role="intern">2020 · Intern</button>
+    </div>
+
+    <div class="exp-stage">
+      <!-- Senior DS -->
+      <div class="exp-panel active" data-panel="sr">
+        <div class="exp-stage-head">
+          <h3>Senior Data Scientist &amp; Technical Lead</h3>
+          <span class="exp-stage-meta">2024 – PRESENT · BENGALURU</span>
+        </div>
+        <div class="exp-kpis">
+          <div class="exp-kpi"><strong>$3M / yr</strong><span>Barley commodity risk cut (90% directional accuracy)</span></div>
+          <div class="exp-kpi"><strong>88%</strong><span>Accuracy across 1,500+ Brazil SKUs (12-mo horizon)</span></div>
+          <div class="exp-kpi"><strong>14-Person Pod</strong><span>3 products shipped incl. BrewVision RGM platform</span></div>
+        </div>
+        <div class="exp-highlights">
+          <div class="exp-hl"><b>Forge Framework</b>Internal Python forecasting engine adopted by 30+ data scientists via JFrog Artifactory.</div>
+          <div class="exp-hl"><b>Multi-Agent Research</b>CrewAI + GPT-4o + RAG Validator &amp; Deep Researcher agents tracked via Arize Phoenix.</div>
+          <div class="exp-hl"><b>PINC &amp; Cash Flow</b>SKU-level pricing optimisers (-40% manual effort) and Mexico AP/AR cash-flow (+10 pp).</div>
+          <div class="exp-hl"><b>ABI Global Hackathon Winner</b>CatBoost + COBYLA reverse-auction optimiser driving 5–7% lower sourcing costs.</div>
+        </div>
+      </div>
+
+      <!-- DS -->
+      <div class="exp-panel" data-panel="ds">
+        <div class="exp-stage-head">
+          <h3>Data Scientist</h3>
+          <span class="exp-stage-meta">2022 – 2024 · BENGALURU</span>
+        </div>
+        <div class="exp-kpis">
+          <div class="exp-kpi"><strong>$1M</strong><span>Cost reduction across 28+ breweries (~85% accuracy)</span></div>
+          <div class="exp-kpi"><strong>-40%</strong><span>Faster model onboarding via Databricks CI/CD</span></div>
+          <div class="exp-kpi"><strong>Real-Time</strong><span>PLC sensor streaming via Azure Event Hubs</span></div>
+        </div>
+        <div class="exp-highlights">
+          <div class="exp-hl"><b>Brewing Process Optimiser</b>Medallion pipeline + SHAP driver analysis flagging batch quality risk proactively.</div>
+          <div class="exp-hl"><b>Production MLOps</b>Automated training and deployment on Azure Databricks with Airflow &amp; MLflow.</div>
+        </div>
+      </div>
+
+      <!-- Associate DS -->
+      <div class="exp-panel" data-panel="assoc">
+        <div class="exp-stage-head">
+          <h3>Associate Data Scientist</h3>
+          <span class="exp-stage-meta">AUG 2021 – 2022 · BENGALURU</span>
+        </div>
+        <div class="exp-kpis">
+          <div class="exp-kpi"><strong>190+</strong><span>Breweries clustered across 6 global zones</span></div>
+          <div class="exp-kpi"><strong>&lt; 30 min</strong><span>Benchmarking analysis turnaround time</span></div>
+          <div class="exp-kpi"><strong>12 mo</strong><span>Promoted within first year for ownership &amp; impact</span></div>
+        </div>
+        <div class="exp-highlights">
+          <div class="exp-hl"><b>Global Sustainability BI</b>20+ Power BI reports tracking site energy, water, and CO₂ efficiency.</div>
+          <div class="exp-hl"><b>Peer Clustering</b>Hierarchical clustering (Euclidean distance) surfacing comparable brewery KPIs.</div>
+        </div>
+      </div>
+
+      <!-- Intern -->
+      <div class="exp-panel" data-panel="intern">
+        <div class="exp-stage-head">
+          <h3>Data Science Intern</h3>
+          <span class="exp-stage-meta">APR – MAY 2020 · BENGALURU</span>
+        </div>
+        <div class="exp-kpis">
+          <div class="exp-kpi"><strong>LP · PSO · TLBO</strong><span>Constraint optimisation solvers</span></div>
+          <div class="exp-kpi"><strong>Electricity KPI</strong><span>Brewery energy planning application</span></div>
+          <div class="exp-kpi"><strong>Full-Time Offer</strong><span>Converted directly into permanent role</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPACT CORE CAPABILITIES -->
+<section class="band" id="specs">
+  <div class="container">
+    <div class="section-head">
+      <div class="tier-tag">Core Capabilities</div>
+      <h2>What I Build With</h2>
+    </div>
+
+    <div class="cap-grid">
+      <div class="cap-card">
+        <h3>Forecasting &amp; ML</h3>
+        <ul class="cap-list">
+          <li>Hierarchical NAMs</li>
+          <li>Transformers &amp; LSTM</li>
+          <li>CatBoost &amp; XGBoost</li>
+          <li>SARIMA / StatsForecast</li>
+          <li>SHAP &amp; Optimisation</li>
+        </ul>
+      </div>
+
+      <div class="cap-card">
+        <h3>Agentic AI</h3>
+        <ul class="cap-list">
+          <li>CrewAI Multi-Agent</li>
+          <li>GPT-4o &amp; Ollama</li>
+          <li>RAG &amp; Knowledge Graphs</li>
+          <li>Arize Phoenix</li>
+        </ul>
+      </div>
+
+      <div class="cap-card">
+        <h3>Cloud &amp; MLOps</h3>
+        <ul class="cap-list">
+          <li>Azure Databricks &amp; ML</li>
+          <li>Kubernetes &amp; Docker</li>
+          <li>MLflow &amp; Airflow</li>
+          <li>Event Hubs &amp; Medallion</li>
+          <li>Unity Catalog &amp; CI/CD</li>
+        </ul>
+      </div>
+
+      <div class="cap-card">
+        <h3>Code &amp; Leadership</h3>
+        <ul class="cap-list">
+          <li>Python, PySpark, SQL, R</li>
+          <li>TensorFlow &amp; Polars</li>
+          <li>FastAPI &amp; Streamlit</li>
+          <li>RGM &amp; Supply Chain</li>
+          <li>14-Person Pod Tech Lead</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DJI DARK FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Alan Thomas</h3>
+        <p>Senior Data Scientist &amp; Technical Lead in Bengaluru, India. Building forecasting engines, pricing platforms, and agentic AI systems.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#flagship">Flagship Work</a>
+        <a href="#telemetry">GitHub Activity</a>
+        <a href="#about">Story &amp; Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#specs">Technical Specs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Projects</h4>
+        <a href="https://alanthomas.dev" target="_blank" rel="noopener">Kerala MLA Scorecard</a>
+        <a href="https://github.com/alanthom/yt_summariser_agent" target="_blank" rel="noopener">YouTube Summariser Agent</a>
+        <a href="https://github.com/alanthom/reverse_auction" target="_blank" rel="noopener">Reverse Auction Optimiser</a>
+        <a href="https://github.com/alanthom/Demand-Forecast" target="_blank" rel="noopener">SKU–DC Demand Forecast</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="https://www.linkedin.com/in/alanthomasnk/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/alanthom" target="_blank" rel="noopener">GitHub (@alanthom)</a>
+        <a href="mailto:alanthomasnk@gmail.com">alanthomasnk@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alan Thomas · Bengaluru, India</span>
+      <span>alanthomas.dev</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Real 365-day GitHub contribution levels for @alanthom (2025-12-28 to 2026-12-27)
+const START_DATE = new Date('2025-12-28T00:00:00Z');
+const LEVELS = "001000000001001100000001001000000000100000000000000000000000010000000000000000100100001000001000000112110002001000244000000100000000000000000000100000000000000000000000001000001111100120000010100000010000000000000010000000000010000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001";
+const LEVEL_TEXT = ["No contributions", "Light activity", "Moderate activity", "High activity", "Peak activity"];
+
+const hm = document.getElementById('heatmap');
+const frag = document.createDocumentFragment();
+for (let i = 0; i < LEVELS.length; i++) {
+  const d = new Date(START_DATE.getTime() + i * 86400000);
+  const label = d.toISOString().slice(0, 10);
+  const lvl = LEVELS[i];
+  const cell = document.createElement('div');
+  cell.className = 'hm-cell';
+  cell.dataset.l = lvl;
+  cell.title = `${label}: ${LEVEL_TEXT[Number(lvl)]}`;
+  frag.appendChild(cell);
+}
+hm.appendChild(frag);
+
+// Interactive Experience Switcher
+const expTabs = document.querySelectorAll('.exp-tab');
+const expPanels = document.querySelectorAll('.exp-panel');
+expTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    expTabs.forEach((t) => t.classList.remove('active'));
+    expPanels.forEach((p) => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.exp-panel[data-panel="${tab.dataset.role}"]`).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
